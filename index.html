@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RTVXM4ZRD1"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RTVXM4ZRD1"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -12,7 +12,8 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emmil Franz | Portfolio</title>
+    <meta name="description" content="Emmil Franz Consignado: IT graduate focused on data protection, IT controls, and security monitoring. Projects, learning path, and internship experience.">
+    <title>Emmil Franz | Data Protection &amp; Security Portfolio</title>
 
     <style>
         * {
@@ -21,26 +22,53 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: black;
             color: white;
             font-family: Arial, sans-serif;
         }
 
+        span {
+            color: #4da6ff;
+        }
+
+        section[id],
+        div[id] {
+            scroll-margin-top: 80px;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        /* ---------- NAVIGATION ---------- */
         .navbar {
             background-color: #121212;
+            border-bottom: 1px solid #1f3b50;
             position: sticky;
-            display: flex;
-            gap: 50px;
-            margin-top: 20px;
-            margin-left: 50px;
+            top: 0;
             z-index: 1000;
-            top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 10px 50px;
         }
-        
+
+        .logo h1 {
+            font-size: 26px;
+        }
+
         .nav-links {
             display: flex;
-            gap: 30px;
+            flex-wrap: wrap;
+            gap: 28px;
             list-style: none;
         }
 
@@ -48,11 +76,19 @@
             text-decoration: none;
             color: white;
             font-weight: bold;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
             transition: 0.3s;
         }
 
+        .nav-links a:hover {
+            color: #4da6ff;
+            border-bottom-color: #4da6ff;
+        }
+
+        /* ---------- HERO + PROFESSIONAL SUMMARY ---------- */
         .container {
-            min-height: 100vh;
+            min-height: 90vh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -62,8 +98,7 @@
         }
 
         .about-text {
-            max-width: 600px;
-            
+            max-width: 620px;
         }
 
         .about-text h3 {
@@ -71,10 +106,7 @@
             margin-bottom: 10px;
             color: #4da6ff;
         }
-        
-       span{
-            color: #4da6ff;
-        }
+
         #name {
             font-size: 40px;
             margin-bottom: 20px;
@@ -86,7 +118,16 @@
             color: #bdbdbd;
         }
 
-        img {
+        #IAM {
+            margin-top: 20px;
+        }
+
+        #IAM p {
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        .profile-img {
             width: 300px;
             height: 300px;
             object-fit: cover;
@@ -94,139 +135,261 @@
             border: 2px solid #4da6ff;
             box-shadow: 0 0 40px rgba(77, 166, 255, 0.25);
         }
-        #IAM {
-            margin-top: 20px;
-        }
 
         #button {
             display: flex;
+            flex-wrap: wrap;
             gap: 20px;
-            margin-top: 20px;
+            margin-top: 25px;
         }
 
-        #button button  {
-            background-color: #4da6ff;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             height: 40px;
-            width: 250px;
-            border: none;
+            padding: 0 24px;
             border-radius: 7px;
-            box-shadow: 0 0 10px rgba(77, 166, 255, 0.5);
-            font-style: italic;
             font-weight: bold;
-            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            transition: 0.3s;
         }
 
-        #button #two {
+        .btn-primary {
+            background-color: #4da6ff;
+            color: #000;
+            box-shadow: 0 0 10px rgba(77, 166, 255, 0.5);
+        }
+
+        .btn-outline {
             background-color: transparent;
             color: white;
             border: 2px solid #4da6ff;
         }
 
-       #ABOUT_ME {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 80px 50px;
+        .btn:hover {
+            transform: translateY(-3px);
         }
 
-        #ABOUT_ME h1 {
-            font-size: 40px;
+        /* ---------- SHARED SECTION STYLES ---------- */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 50px;
+        }
+
+        .section > h1 {
             color: white;
-            margin-bottom: 30px;
+            margin-bottom: 12px;
         }
 
-        #ABOUT_ME p {
-            font-size: 17px;
-            line-height: 1.7;
+        .section-intro {
             color: #bdbdbd;
-            margin-bottom: 20px;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 720px;
+            margin-bottom: 35px;
         }
 
-        .SKILLS{
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px;
-            cursor: pointer;
+        .card {
+            background-color: #071827;
+            border: 1px solid #1f3b50;
+            border-radius: 10px;
+            padding: 25px;
         }
-        .skills-container{
+
+        .tag-row {
             display: flex;
-            gap: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 16px;
         }
 
-        .SKILLS h1 {
-            color: white;
-            margin-bottom: 30px;
+        .tag-row li {
+            list-style: none;
+            font-size: 13px;
+            color: #4da6ff;
+            border: 1px solid #1f3b50;
+            border-radius: 999px;
+            padding: 4px 12px;
         }
 
-        .Skill-CyberSec {
-            background-color: #071827;
-            border: 1px solid #1f3b50;
-            border-radius: 10px;
-            padding: 25px;
-            width: 350px;
+        /* ---------- PROJECTS ---------- */
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
         }
-        
-        .Skill-CyberSec ul{
-            margin-top: 10px;
+
+        .project h2 {
+            font-size: 22px;
+            margin-bottom: 4px;
         }
-        .Skill-CyberSec li {
+
+        .project .project-type {
+            color: #4da6ff;
+            font-size: 15px;
+        }
+
+        .project p {
+            color: #bdbdbd;
             font-size: 17px;
             line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .project h4 {
+            color: #4da6ff;
+            margin: 18px 0 6px;
+            font-size: 16px;
+        }
+
+        .project ul.points,
+        .project ol {
+            margin: 6px 0 12px 25px;
             color: #bdbdbd;
-            margin-top: 10px;
+            line-height: 1.8;
+            font-size: 16px;
         }
-        .Skill-WebDev {
-            background-color: #071827;
-            border: 1px solid #1f3b50;
-            border-radius: 10px;
-            padding: 25px;
-            width: 350px;
-        }
-        .Skill-WebDev ul{
-            margin-top: 10px;
-        }
-        .Skill-WebDev li {
-            font-size: 17px;
-            line-height: 1.7;
-            color: #bdbdbd;
-            margin-top: 10px;
-        }
-        .Tools {
-            background-color: #071827;
-            border: 1px solid #1f3b50;
-            border-radius: 10px;
-            padding: 25px;
-            width: 350px;
-        }
-        .Tools ul{
-            margin-top: 10px;
-        }
-        .Tools li {
-            font-size: 17px;
-            line-height: 1.7;
-            color: #bdbdbd;
-            margin-top: 10px;
-        }
-        .skills-container li::marker {
+
+        .project li::marker {
             color: #4da6ff;
         }
 
-        .Skill-CyberSec:hover,
-        .Skill-WebDev:hover,
-        .Tools:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 0 20px rgba(77, 166, 255, 0.35);
+        .project code {
+            background-color: #0d2438;
+            color: #9fd0ff;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 15px;
         }
 
-        #internship {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px;
+        .project .note {
+            font-size: 14px;
+            color: #6f91ad;
+            margin-top: 14px;
         }
 
-        #internship h1 {
-            margin-bottom: 40px;
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
         }
 
+        .btn-link {
+            display: inline-block;
+            padding: 11px 22px;
+            background: transparent;
+            color: #4da6ff;
+            border: 1.5px solid #4da6ff;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-link:hover {
+            background: #4da6ff;
+            color: #121212;
+            box-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+        }
+
+        details.writeup {
+            margin-top: 16px;
+            padding: 14px 18px;
+            background-color: #050e18;
+            border: 1px solid #1f3b50;
+            border-radius: 10px;
+        }
+
+        details.writeup summary {
+            cursor: pointer;
+            color: #4da6ff;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        /* ---------- LEARNING PATH ---------- */
+        .path {
+            list-style: none;
+            border-left: 2px solid #1f3b50;
+            margin-left: 8px;
+        }
+
+        .path li {
+            position: relative;
+            padding: 0 0 32px 30px;
+        }
+
+        .path li:last-child {
+            padding-bottom: 0;
+        }
+
+        .path li::before {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #000;
+            border: 2px solid #4da6ff;
+        }
+
+        .path li.done::before,
+        .path li.active::before {
+            background: #4da6ff;
+        }
+
+        .path li.paused::before {
+            background: #000;
+            border-style: dashed;
+            border-color: #6f91ad;
+        }
+
+        .path .status {
+            font-size: 14px;
+            color: #6f91ad;
+            margin-bottom: 4px;
+        }
+
+        .path li.active .status {
+            color: #4da6ff;
+            font-weight: bold;
+        }
+
+        .path h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .path .source {
+            color: #4da6ff;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .path p {
+            color: #bdbdbd;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 760px;
+        }
+
+        .path a.inline-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #4da6ff;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid #4da6ff;
+        }
+
+        /* ---------- EXPERIENCE + EDUCATION ---------- */
         .internship {
             border-left: 2px solid #4da6ff;
             padding-left: 25px;
@@ -263,191 +426,15 @@
             color: #4da6ff;
         }
 
-
-        .learning-container {
-            display: flex;
-            gap: 20px;
+        .education-block {
+            margin-top: 45px;
         }
 
-        .udemy,.java,.TryHackMe {
-            flex: 1;
-        }
-        #continues-learning {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px;
+        .education-block h2 {
+            margin-bottom: 20px;
         }
 
-        #continues-learning h1 {
-            color: white;
-            margin-bottom: 30px;
-        }
-        
-        .udemy{
-            background-color: #071827;
-            border: 1px solid #1f3b50;
-            border-radius: 10px;
-            padding: 25px;
-        }
-
-        .udemy h2{
-            margin-bottom: 10px;
-        }
-
-        .udemy h3{
-            color: #4da6ff;
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-        .udemy p{
-            color: #bdbdbd;
-            font-size: 17px;
-            margin-bottom: 10px;
-        }
-        .udemy ul{
-            padding-left: 20px;
-            
-        }
-
-        .udemy li{
-            color: #bdbdbd;
-            font-size: 17px;
-            line-height: 1.6;
-        }
-
-        .TryHackMe {
-            background-color: #071827;
-            border: 1px solid #1f3b50;
-            border-radius: 10px;
-            padding: 25px;
-        }
-
-        .TryHackMe h2 {
-            margin-bottom: 10px;
-        }
-
-        .TryHackMe h3 {
-            margin-bottom: 10px;
-        }
-
-        .TryHackMe p {
-            color: #bdbdbd;
-            font-size: 17px;
-            margin-bottom: 10px;
-        }
-
-        .TryHackMe ul {
-            padding-left: 20px;
-        }
-
-        .TryHackMe li {
-            color: #bdbdbd;
-            font-size: 17px;
-            line-height: 1.6;
-        }
-
-        .TryHackMe li::marker {
-            color: #4da6ff;
-        }
-
-        .TryHackMe:hover, .udemy:hover, .java:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 0 20px rgba(77, 166, 255, 0.25);
-        }
-        
-        .TryHackMe button {
-            background-color: #4da6ff;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        #training-btn {
-            display: inline-block;
-            padding: 12px 24px;
-            background: transparent;
-            color: #4da6ff;
-            border: 1.5px solid #4da6ff;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            font-family: inherit;
-        }
-
-        /* Hover Effect */
-        #training-btn:hover {
-            background: #4da6ff;
-            color: #121212;
-            box-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
-            transform: translateY(-3px);
-        }
-
-        /* Click Effect */
-        #training-btn:active {
-            transform: translateY(0);
-            box-shadow: 0 0 8px rgba(77, 166, 255, 0.25);
-        }
-
-        /* Keyboard Accessibility */
-        #training-btn:focus-visible {
-            outline: 2px solid #ffffff;
-            outline-offset: 4px;
-        }
-        .java {
-            background-color: #071827;
-            border: 1px solid #1f3b50;
-            border-radius: 10px;
-            padding: 25px;
-        }
-        .java h2{
-            margin-bottom: 10px;
-        }
-        .java h3{
-            margin-bottom: 10px;
-        }
-        .java p{
-            color: #bdbdbd;
-            font-size: 17px;
-            margin-bottom: 10px;
-        }
-        .java li{
-            color: #bdbdbd;
-            font-size: 17px;
-            line-height: 1.6;
-        }
-
-        .Certifications {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px;
-        }
-
-       #education {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px;
-        }
-
-        #education h1 {
-            color: white;
-            margin-bottom: 30px;
-        }
-
-        .education-card {
-            background-color: #071827;
-            border: 1px solid #1f3b50;
-            border-radius: 10px;
-            padding: 25px;
-            transition: 0.3s ease;
-        }
-
-        .education-card h2 {
+        .education-card h3 {
             color: #4da6ff;
             font-size: 20px;
             margin-bottom: 8px;
@@ -458,49 +445,45 @@
             font-size: 17px;
         }
 
-        /* Hover Effect */
-        .education-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 0 20px rgba(77, 166, 255, 0.25);
+        /* ---------- SKILLS ---------- */
+        .skills-container {
+            display: flex;
+            gap: 20px;
         }
 
+        .skills-container .card {
+            width: 350px;
+        }
+
+        .skills-container ul {
+            margin-top: 10px;
+        }
+
+        .skills-container li {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #bdbdbd;
+            margin-top: 10px;
+        }
+
+        .skills-container li::marker {
+            color: #4da6ff;
+        }
+
+        /* ---------- CONTACT + FOOTER ---------- */
         .contact {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px;
-            justify-content: center;
             text-align: center;
         }
-        .contact p{
-            max-width: 1200px;
-            margin: 0 auto;
+
+        .contact p {
+            color: #bdbdbd;
             padding: 20px;
+            line-height: 1.8;
         }
 
-        #Certifications .cert-img {
-  border-radius: 8px;
-  object-fit: contain;
-  height: auto;
-  max-width: 100%;
-  display: block;
-  margin-bottom: 15px;
-}
-
-#Certifications .cert-btn {
-  padding: 10px 22px;
-  background: transparent;
-  color: #3fa9ff;
-  border: 2px solid #3fa9ff;
-  border-radius: 6px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-#Certifications .cert-btn:hover {
-  background: #3fa9ff;
-  color: #000;
-}
+        .contact a {
+            color: #4da6ff;
+        }
 
         footer {
             border-top: 1px solid #1f3b50;
@@ -510,54 +493,29 @@
             background-color: #050e18;
         }
 
-        #Certifications {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 50px;
-        }
-
-
-
-        /* HOW I INVESTIGATE (inside Continuous Learning) */
-        .investigate {
-            margin-top: 20px;
-            padding: 14px 18px;
-            background-color: #071827;
-            border: 1px solid #4da6ff;
-            border-radius: 10px;
-            text-align: left;
-        }
-
-        .investigate summary {
-            cursor: pointer;
-            color: #4da6ff;
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .investigate h4 {
-            margin: 18px 0 6px;
-            color: #4da6ff;
-        }
-
-        .investigate ol,
-        .investigate ul {
-            margin: 8px 0 10px 25px;
-            line-height: 1.8;
-            color: #bdbdbd;
-        }
-
-        .investigate li::marker {
-            color: #4da6ff;
-        }
-
-        .investigate p {
+        .to-top {
+            display: inline-block;
             margin-top: 10px;
-            color: #bdbdbd;
+            color: #4da6ff;
+            text-decoration: none;
+            font-weight: bold;
         }
 
-        /* MOBILE POV */
+        /* ---------- MOBILE ---------- */
         @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 10px 20px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
 
             .container {
                 flex-direction: column-reverse;
@@ -567,308 +525,324 @@
             }
 
             #name {
-                font-size: 38px;
+                font-size: 34px;
             }
 
-            .navbar {
-                flex-wrap: wrap;
-                gap: 15px;
-                margin-left: 20px;
-                margin-right: 20px;
+            #button {
+                justify-content: center;
             }
 
-            .nav-links {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            .skills-container,
-            .learning-container {
-                flex-direction: column;
-            }
-
-            .Skill-CyberSec,
-            .Skill-WebDev,
-            .Tools {
-                width: 100%;
-            }
-
-            #ABOUT_ME,
-            .SKILLS,
-            #continues-learning,
-            #internship,
-            #Certifications,
-            #education {
-                padding: 30px 20px;
-            }
-
-
-            img {
+            .profile-img {
                 width: 220px;
                 height: 220px;
             }
-           
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .skills-container {
+                flex-direction: column;
+            }
+
+            .skills-container .card {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
         }
     </style>
 </head>
 
 <body>
-   <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="logo">
-            <h1><span>EFC</span></h1>
+            <h1><a href="#about" style="text-decoration:none;"><span>EFC</span></a></h1>
         </div>
 
         <ul class="nav-links">
-            <li><a href="#ABOUT_ME">About Me</a></li>
-            <li><a href="FILES/Emmil_Franz__Consignado_Resume.pdf" target="_blank">Resume</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#learning-path">Learning Path</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
-            <li><a href="#continues-learning">Learning</a></li>
-            <li><a href="#internship">Internship</a></li>
-            <li><a href="#Certifications">Certifications</a></li>
-            <li><a href="#education">Education</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><a href="FILES/Emmil_Franz__Consignado_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
     </nav>
 
-    <div class="container" id="AboutMe">
+    <!-- 1. PROFESSIONAL SUMMARY -->
+    <div class="container" id="about">
         <div class="about-text">
             <h3>Hello, I'm</h3>
             <h1 id="name">Emmil Franz M Consignado</h1>
-            <p>BS Information Technology Graduate <br> <span >Aspiring Cybersecurity Professional | Web Developer</span></p>
-        <div id="IAM">
-            <p>I'm passionate about technology, cybersecurity, and understanding how systems work. I enjoy learning, building projects, identifying weaknesses, and finding ways to improve security.</p>
+            <p>BS Information Technology Graduate <br> <span>Aspiring Data Protection &amp; Security Analyst | IT Controls &amp; Compliance</span></p>
+            <div id="IAM">
+                <p>
+                    I'm an IT graduate focused on data protection, IT controls, and security monitoring.
+                    During my Controls Assurance internship at Deloitte Philippines, I reviewed access
+                    and PII handling and checked client controls against ISO 27001, COBIT 2019, PCI DSS,
+                    and BSP guidelines. I now build hands-on skills in Splunk alert triage and a Wazuh
+                    home lab, and I back every finding with evidence.
+                </p>
+            </div>
+            <div id="button">
+                <a class="btn btn-primary" href="#projects">See My Projects</a>
+                <a class="btn btn-outline" href="FILES/Emmil_Franz__Consignado_Resume.pdf" target="_blank" rel="noopener">View My Resume</a>
+            </div>
         </div>
-        <div id="button">
-
-        <button id="two" onclick="window.location.href='FILES/Emmil_Franz__Consignado_Resume.pdf'" target="_blank">View My Resume</button>
-        </div>
-        </div>
-        <img src="IMAGES/RESUME PICTURE.png" alt="Profile Picture">
+        <img class="profile-img" src="IMAGES/RESUME PICTURE.png" alt="Profile Picture">
     </div>
 
-    <div id="ABOUT_ME">
-    <h1>About  <span>Me</span></h1>
+    <!-- 2. HANDS-ON PROJECTS -->
+    <section class="section" id="projects">
+        <h1>Hands-On <span>Projects</span></h1>
+        <p class="section-intro">
+            Each project has a write-up covering what I did, what I found, and what I would fix.
+        </p>
 
-    <p>
-        I am an Information Technology graduate with internship experience in
-        Controls Assurance, gaining exposure to IT controls, risk management,
-        information security, and compliance. I collaborated with the team in
-        reviewing control documentation, assessing access-related information,
-        and identifying potential control gaps, with exposure to COBIT 2019,
-        ISO 27001, and PCI DSS.
-    </p>
+        <div class="projects-grid">
 
-    <p>
-        I am currently seeking my first professional opportunity while
-        continuously developing my knowledge of cybersecurity, information
-        security, risk management, and IT operations. I make use of my time
-        learning security concepts, exploring tools, and working on hands-on
-        labs and personal projects to strengthen my practical skills.
-    </p>
+            <!-- Project 1: SOC lab (links to evidence.html) -->
+            <article class="card project">
+                <h2>Phishing Alert Investigation</h2>
+                <p class="project-type">SOC analyst lab | Splunk | TryHackMe</p>
+                <ul class="tag-row" aria-label="Skills used">
+                    <li>Alert triage</li>
+                    <li>Phishing analysis</li>
+                    <li>SIEM log search</li>
+                    <li>Incident documentation</li>
+                </ul>
 
-    <p>
-        I also have a background in web development, with experience using
-        HTML, CSS, JavaScript, React.js, Node.js, and SQL. I am a curious
-        and motivated learner who values continuous improvement and is eager
-        to apply my knowledge, gain practical experience, and grow
-        professionally.
-    </p>
-</div>
+                <p>
+                    I investigated a simulated phishing alert (ID 8817): a fake Microsoft sign-in email.
+                    I examined the sender and link, then searched firewall logs in Splunk to find out
+                    whether anyone's connection to the malicious site went through.
+                </p>
 
-    <div class="SKILLS" id="skills">
-        <h1>My <span>Skills</span></h1>
+                <h4>What I found</h4>
+                <ul class="points">
+                    <li>The sender used <code>m1crosoftsupport.co</code>, with the number "1" replacing the letter "i" (typosquatting).</li>
+                    <li>Splunk showed traffic from <code>10.20.2.25</code> to <code>45.148.10.131</code> on TCP 443, and the firewall <strong>allowed</strong> it.</li>
+                    <li>I classified the alert as a true positive and recommended blocking the URL, domain, and destination IP, reviewing sign-in activity, and resetting credentials if the user submitted them.</li>
+                </ul>
 
-        <div class="skills-container">
-        <div class="Skill-CyberSec">
-            <h2>Cybersecurity | IT Audit</h2>
-            <ul>
-                <li>Information Security Controls</li>
-                <li>Risk Management</li>
-                <li>Risk & Compliance</li>
-                <li>BCP/DRP</li>
-                <li>Vulnerability Assessment</li>
-                <li>Access Control</li>
-                <li>Basic Networking</li>
-                <li>COBIT 2019</li>
-                <li>BSP Regulatory Guidelines</li>
-                <li>Data Privacy</li>
-            </ul>  
+                <div class="project-actions">
+                    <a class="btn-link" href="evidence.html">Read the full write-up with screenshots</a>
+                </div>
+
+                <details class="writeup">
+                    <summary>How I investigate alerts</summary>
+                    <p><em>Based on hands-on practice in TryHackMe SOC labs.</em></p>
+
+                    <h4>Getting Started</h4>
+                    <ol>
+                        <li>Review the playbook and note when escalation is needed and when it isn't</li>
+                        <li>Take ownership of alerts from the dashboard, starting with the highest severity</li>
+                    </ol>
+
+                    <h4>Firewall Alerts</h4>
+                    <ol>
+                        <li>Check the source IP's activity in Splunk</li>
+                        <li>Check the action taken: blocked by the blocklist or allowed</li>
+                        <li>Check whether the destination IP is malicious</li>
+                        <li>Check the URL the employee tried to open</li>
+                    </ol>
+
+                    <h4>Phishing Email Alerts</h4>
+                    <ol>
+                        <li>Review the email content</li>
+                        <li>Check the legitimacy of the sender</li>
+                        <li>Check the receiver's email activity for past conversations with that sender</li>
+                        <li>Inspect embedded URLs and attachments, including shortened links (e.g., Bitly) that hide the real destination</li>
+                        <li>If malicious, escalate quickly while continuing the investigation</li>
+                        <li>Check whether the attachment was opened or executed</li>
+                        <li>If executed, quarantine the affected user</li>
+                        <li>Search Splunk for everyone who received the same email and who executed it</li>
+                        <li>If more than one user is affected, treat it as a single incident, quarantine them, and alert the affected users</li>
+                    </ol>
+
+                    <h4>Documenting an Escalation (5Ws)</h4>
+                    <ul class="points">
+                        <li><strong>When</strong> the alert was triggered</li>
+                        <li><strong>What</strong> the alert is about</li>
+                        <li><strong>Who</strong> is affected</li>
+                        <li><strong>Where</strong> the alert appeared</li>
+                        <li><strong>Why</strong> it was triggered</li>
+                    </ul>
+
+                    <p><strong>Tools:</strong> Splunk, URL scanner, TryDetectThis (TryHackMe)</p>
+                </details>
+
+                <p class="note">Training-lab exercise using simulated data, not production incident-response experience.</p>
+            </article>
+
         </div>
+    </section>
 
-        <div class="Skill-WebDev">
-            <h2>Web Development</h2>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>React.js</li>
-                <li>Node.js</li>
-                <li>Express.js</li>
-                <li>MongoDB</li>
-                <li>SQL</li>
-                <li>Java</li>
-                <li>C#</li>
-            </ul>
-        </div>
+    <!-- 3. LEARNING PATH -->
+    <section class="section" id="learning-path">
+        <h1>My Learning <span>Path</span></h1>
+        <p class="section-intro">
+            How I'm building my skills in data protection, IT controls, and security monitoring.
+            Courses feed the hands-on work, not the other way around.
+        </p>
 
-        <div class="Tools">
-            <h2>Tools</h2>
-            <ul>
-                <li>Git</li>
-                <li>Docker</li>
-                <li>Visual Studio Code</li>
-                <li>Postman</li>
-                <li>Codex</li>
-                <li>Splunk</li>
-            </ul>
-        </div>
-        </div>
-    </div>
+        <ol class="path">
+            <li class="done">
+                <p class="status">Self-paced | No certificate</p>
+                <h3>ISC2 Certified in Cybersecurity (CC) course</h3>
+                <p class="source">Udemy</p>
+                <p>
+                    Covered security principles and risk management, business continuity and disaster
+                    recovery, access control, network security, and security operations. It gave me a
+                    foundation in how organizations protect systems and respond to incidents.
+                </p>
+            </li>
 
-<div id="continues-learning">
-    <h1>Continuous <span>Learning</span></h1>
+            <li class="done">
+                <p class="status">Self-paced | No certificate</p>
+                <h3>JavaScript</h3>
+                <p class="source">freeCodeCamp</p>
+                <p>
+                    Data types, functions, loops, objects, and regular expressions. I use these skills
+                    in my web development projects, and they help me understand how web apps fail.
+                </p>
+            </li>
 
-    <div class="learning-container">
+            <li class="done">
+                <p class="status">Completed 22 Oct 2026</p>
+                <h3>Introduction to Cybersecurity</h3>
+                <p class="source">Cisco Networking Academy</p>
+                <p>Core cybersecurity concepts and terminology.</p>
+                <a class="inline-link" href="IMAGES/Introduction_to_Cybersecurity_certificate_consignadoemmil2002-gmail-com_7d4cc2ad-01e2-47c3-83d9-c6d2c1d3720e.png" target="_blank" rel="noopener">View certificate</a>
+            </li>
 
-        <div class="udemy">
-            <h2>Udemy</h2>
-            <h3>ISC2 Certified in Cybersecurity (CC)</h3>
-            <p>Udemy | Self-Paced Learning | No certificate</p>
-            <p>Self-paced course covering the ISC2 CC domains: security principles and risk management, 
-                business continuity and disaster recovery, access control, 
-                network security, and security operations. It gave me a foundation 
-                in how organizations protect systems and respond to incidents.</p>
-        </div>
+            <li class="paused">
+                <p class="status">Paused</p>
+                <h3>SOC Level 1 learning path (free path only) and Advent of Cyber</h3>
+                <p class="source">TryHackMe</p>
+                <p>
+                    Hands-on labs in the SOC analyst workflow: alert triage and reporting, SIEM and EDR
+                    basics, and phishing analysis. This is where my phishing investigation project came from.
+                </p>
+                <a class="inline-link" href="https://tryhackme.com/p/consignadofranz" target="_blank" rel="noopener noreferrer">View my TryHackMe profile</a>
+            </li>
 
-        <div class="java">
-            <h2>FreeCodeCamp</h2>
-            <h3><span>JavaScript</span></h3>
-            <p>FreeCodeCamp | Self-Paced Learning | No certificate</p>
-            <p>Self-paced course covering JavaScript fundamentals, 
-                including data types, functions, loops, objects, and regular 
-                expressions. I use these skills in my web development projects.</p>
-        </div>
+            <li class="active">
+                <p class="status">In progress</p>
+                <h3>Wazuh SOC home lab</h3>
+                <p class="source">Self-directed</p>
+                <p>
+                    Building a home lab with Wazuh, an open-source security monitoring platform, to
+                    practice collecting logs, spotting alerts, and investigating them on my own setup.
+                </p>
+            </li>
+        </ol>
+    </section>
 
-        <div class="TryHackMe">
-            <h2>TryHackMe</h2>
-            <h3><span>SOC Level 1 Learning Path (Free Path Only)</span></h3>
-            <p>TryHackMe | Hands-On Cybersecurity Training | In Progress</p>
-            <p>Hands-on labs in the SOC analyst workflow: alert triage and reporting, SIEM and EDR basics, 
-                and phishing analysis. I practice investigating alerts with Splunk and documenting findings. See my lab evidence below.</p>
-            <p style="margin-top:10px;">Notes: This path is currently on progress.</p>
-            <button onclick="window.open('https://tryhackme.com/p/consignadofranz', '_blank', 'noopener,noreferrer')">View My TryHackMe Profile</button>
-        </div>
-    </div>
-<details class="investigate">
-  <summary>How I Investigate Alerts</summary>
-  <p><em>Based on hands-on practice in TryHackMe SOC labs.</em></p>
+    <!-- 4. EXPERIENCE + EDUCATION -->
+    <section class="section" id="experience">
+        <h1>My <span>Experience</span></h1>
 
-  <h4>Getting Started</h4>
-  <ol>
-    <li>Review the playbook and note when escalation is needed and when it isn't</li>
-    <li>Take ownership of alerts from the dashboard, starting with the highest severity</li>
-  </ol>
-
-  <h4>Firewall Alerts</h4>
-  <ol>
-    <li>Check the source IP's activity in Splunk</li>
-    <li>Check the action taken: blocked by the blocklist or allowed</li>
-    <li>Check whether the destination IP is malicious</li>
-    <li>Check the URL the employee tried to open</li>
-  </ol>
-
-  <h4>Phishing Email Alerts</h4>
-  <ol>
-    <li>Review the email content</li>
-    <li>Check the legitimacy of the sender</li>
-    <li>Check the receiver's email activity for past conversations with that sender</li>
-    <li>Inspect embedded URLs and attachments, including shortened links (e.g., Bitly) that hide the real destination</li>
-    <li>If malicious, escalate quickly while continuing the investigation</li>
-    <li>Check whether the attachment was opened or executed</li>
-    <li>If executed, quarantine the affected user</li>
-    <li>Search Splunk for everyone who received the same email and who executed it</li>
-    <li>If more than one user is affected, treat it as a single incident, quarantine them, and alert the affected users</li>
-  </ol>
-
-  <h4>Documenting an Escalation (5Ws)</h4>
-  <ul>
-    <li><strong>When</strong> the alert was triggered</li>
-    <li><strong>What</strong> the alert is about</li>
-    <li><strong>Who</strong> is affected</li>
-    <li><strong>Where</strong> the alert appeared</li>
-    <li><strong>Why</strong> it was triggered</li>
-  </ul>
-
-  <p><strong>Tools:</strong> Splunk, URL scanner, TryDetectThis (TryHackMe)</p>
-  <br>
-  <button id="training-btn" onclick="window.open('evidence.html')">Hands On Training/Labs</button>
-</details>
-
-    
-
-</div>
-
-    <div id="internship">
-
-    <h1>My Internship <span>Experience</span></h1>
-
-    <div class="internship">
-
-        <h2>Controls Assurance Intern</h2>
-
-        <p class="company">Deloitte Philippines</p>
-
-        <p class="type">Internship</p>
+        <div class="internship">
+            <h2>Controls Assurance Intern</h2>
+            <p class="company">Deloitte Philippines</p>
+            <p class="type">Internship</p>
 
             <ul>
                 <li>Reviewed client documentation related to IT controls, access management, and data privacy.</li>
                 <li>Collaborated in reviewing PII-related requirements, including data necessity, handling, and protection.</li>
                 <li>Reviewed roles and responsibilities to assess alignment with Role-Based Access Control (RBAC) principles.</li>
+                <li>Compared the list of people with access to a document against the client's employee list, flagged non-employees, and escalated to seniors.</li>
+                <li>Supported a review of whether a client website needed to display personally identifiable information, and advised removing it where unnecessary.</li>
+                <li>Validated that client statements and transactions were backed by evidence.</li>
                 <li>Supported compliance validation based on COBIT 2019 and applicable BSP guidelines.</li>
                 <li>Conducted End-of-Life (EOL) research on operating systems and vendor support status.</li>
                 <li>Prepared Minutes of Meeting (MOM) and supporting project documentation.</li>
                 <li>Created and maintained Excel reports for project tracking and data organization.</li>
                 <li>Gained exposure to ISO 27001, PCI DSS, IT controls, risk, compliance, and information security.</li>
             </ul>
-    </div>
-</div>
+        </div>
 
-<div id="Certifications">
-  <h1>My <span>Certifications</span></h1>
+        <div class="education-block" id="education">
+            <h2>My <span>Education</span></h2>
+            <div class="card education-card">
+                <h3>BS Information Technology</h3>
+                <p>STI College of Las Piñas</p>
+            </div>
+        </div>
+    </section>
 
-  <img class="cert-img"
-       src="IMAGES/Introduction_to_Cybersecurity_certificate_consignadoemmil2002-gmail-com_7d4cc2ad-01e2-47c3-83d9-c6d2c1d3720e.png"
-       alt="Cisco Introduction to Cybersecurity certificate"
-       width="300">
+    <!-- 5. SKILLS -->
+    <section class="section" id="skills">
+        <h1>My <span>Skills</span></h1>
 
-  <h3><span>Introduction to Cybersecurity</span></h3>
-  <p>Cisco Networking Academy | Completed 22 Oct 2026</p>
+        <div class="skills-container">
+            <div class="card">
+                <h2>Data Protection | IT Audit</h2>
+                <ul>
+                    <li>Data Privacy and PII Handling</li>
+                    <li>Access Control</li>
+                    <li>Information Security Controls</li>
+                    <li>Risk &amp; Compliance</li>
+                    <li>COBIT 2019</li>
+                    <li>BSP Regulatory Guidelines</li>
+                    <li>BCP/DRP</li>
+                    <li>Risk Management</li>
+                    <li>Vulnerability Assessment</li>
+                    <li>Security Monitoring Basics</li>
+                    <li>Basic Networking</li>
+                </ul>
+            </div>
 
-  <button class="cert-btn"
-          onclick="window.open('IMAGES/Introduction_to_Cybersecurity_certificate_consignadoemmil2002-gmail-com_7d4cc2ad-01e2-47c3-83d9-c6d2c1d3720e.png', '_blank', 'noopener,noreferrer')">
-    View Certificate
-  </button>
-</div>
+            <div class="card">
+                <h2>Web Development</h2>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>React.js</li>
+                    <li>Node.js</li>
+                    <li>Express.js</li>
+                    <li>MongoDB</li>
+                    <li>SQL</li>
+                    <li>Java</li>
+                    <li>C#</li>
+                </ul>
+            </div>
 
-        <div id="education">
+            <div class="card">
+                <h2>Tools</h2>
+                <ul>
+                    <li>Splunk</li>
+                    <li>Wazuh (home lab)</li>
+                    <li>Git</li>
+                    <li>Docker</li>
+                    <li>Visual Studio Code</li>
+                    <li>Postman</li>
+                    <li>Codex</li>
+                </ul>
+            </div>
+        </div>
+    </section>
 
-    <h1>My <span>Education</span></h1>
-
-    <div class="education-card">
-        <h2>BS Information Technology</h2>
-        <p>STI College of Las Piñas</p>
-    </div>
-</div>
-
-    <div class="contact" id="contact">
+    <!-- 6. CONTACT -->
+    <section class="section contact" id="contact">
         <h1>Contact <span>Me</span></h1>
-        <p>Email: <span>consignadofranz@gmail.com</span> | Phone: <span>+63 976 656 6775</span> | <a href="https://www.linkedin.com/in/emmil-consignado-92960a327/" target="_blank">LinkedIn</a> </p>
-    </div>
+        <p>
+            Email: <span>consignadofranz@gmail.com</span> | Phone: <span>+63 976 656 6775</span> |
+            <a href="https://www.linkedin.com/in/emmil-consignado-92960a327/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+    </section>
 
     <footer>
-    <p>© 2026 Emmil Consignado. All Rights Reserved.</p>
+        <p>© 2026 Emmil Consignado. All Rights Reserved.</p>
+        <a class="to-top" href="#about">Back to top ↑</a>
     </footer>
 
 </body>
-
 </html>
