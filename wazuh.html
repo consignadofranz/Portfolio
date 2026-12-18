@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hands-on Wazuh SOC home lab evidence by Emmil Franz. A user-account alert investigated in the Wazuh dashboard and mapped to MITRE ATT&CK.">
+  <title>Wazuh SOC Home Lab | Emmil Franz</title>
+  <link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Back to Emmil Franz portfolio"><span>EFC.</span></a>
+    <a class="back-button" href="index.html#projects"><span aria-hidden="true">←</span> Back to Projects</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">PORTFOLIO / PROJECTS / SOC HOME LAB</p>
+      <h1>Wazuh SOC Home Lab: <span>Practical Evidence</span></h1>
+      <p class="hero-copy">
+        A self-built lab with a Wazuh server and a Windows 11 agent. I ran test activity
+        on the Windows machine, then investigated the resulting alerts in the Wazuh dashboard.
+      </p>
+      <div class="tag-row" aria-label="Skills demonstrated">
+        <span>Wazuh</span>
+        <span>Windows Event Logs</span>
+        <span>MITRE ATT&amp;CK</span>
+        <span>Alert Investigation</span>
+      </div>
+    </section>
+
+    <section class="project-intro" aria-labelledby="project-title">
+      <div>
+        <p class="section-kicker">LAB CASE STUDY</p>
+        <h2 id="project-title">Investigating a New Local User Account Alert</h2>
+      </div>
+      <p class="project-summary">
+        I created a local user on the Windows 11 machine, found the matching alert in
+        Wazuh, read its rule and MITRE details, and confirmed the source before
+        classifying it.
+      </p>
+    </section>
+
+    <section class="findings" aria-label="Investigation highlights">
+      <article class="finding">
+        <span class="finding-label">Rule ID</span>
+        <strong>60109</strong>
+      </article>
+      <article class="finding">
+        <span class="finding-label">Rule level</span>
+        <strong class="severity">8</strong>
+      </article>
+      <article class="finding">
+        <span class="finding-label">MITRE technique</span>
+        <strong>T1098</strong>
+      </article>
+      <article class="finding">
+        <span class="finding-label">Classification</span>
+        <strong class="warning">True positive (benign)</strong>
+      </article>
+    </section>
+
+    <section class="analysis-section" aria-labelledby="analysis-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">INVESTIGATION WALKTHROUGH</p>
+          <h2 id="analysis-title">Evidence &amp; Analysis</h2>
+        </div>
+        <p class="section-note">Select any image to open the full-size screenshot.</p>
+      </div>
+
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <a class="image-link" href="images/wazuh alert row.png" target="_blank" rel="noopener">
+            <img src="images/wazuh alert row.png" alt="Wazuh Threat Hunting event row for win11-victim showing User account enabled or created, level 8, rule 60109" loading="lazy">
+            <span class="zoom-hint">Open full image ↗</span>
+          </a>
+          <div class="card-copy">
+            <span class="step">01 / TRIGGER AND DETECT</span>
+            <h3>Create the user, find the alert</h3>
+            <p>
+              On the Windows 11 machine I ran <code>net user testuser &lt;password&gt; /add</code>
+              in an administrator Command Prompt. In Threat Hunting, filtered to the
+              <code>win11-victim</code> agent, Wazuh showed the event
+              <strong>User account enabled or created</strong> at level 8.
+            </p>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <a class="image-link" href="images/wazuh alert details.png" target="_blank" rel="noopener">
+            <img src="images/wazuh alert details.png" alt="Wazuh document details for rule 60109 showing level 8 and MITRE T1098 Account Manipulation under Persistence" loading="lazy">
+            <span class="zoom-hint">Open full image ↗</span>
+          </a>
+          <div class="card-copy">
+            <span class="step">02 / ALERT DETAILS</span>
+            <h3>Read the rule and MITRE fields</h3>
+            <p>
+              The document details show rule <code>60109</code>, level <code>8</code>,
+              and the groups <code>adduser</code> and <code>account_changed</code>. Wazuh
+              mapped it to MITRE <code>T1098</code>, Account Manipulation, under the
+              Persistence tactic. The same alert also lists compliance mappings such as
+              GDPR, HIPAA, NIST 800-53, and PCI DSS.
+            </p>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <a class="image-link" href="images/mitre t1098.png" target="_blank" rel="noopener">
+            <img src="images/mitre t1098.png" alt="MITRE ATT&CK page for technique T1098 Account Manipulation" loading="lazy">
+            <span class="zoom-hint">Open full image ↗</span>
+          </a>
+          <div class="card-copy">
+            <span class="step">03 / THREAT CONTEXT</span>
+            <h3>Check the technique on MITRE ATT&amp;CK</h3>
+            <p>
+              I looked up <code>T1098</code> on the MITRE ATT&amp;CK site. Account
+              Manipulation covers actions that keep or raise an adversary's access to an
+              account, such as changing credentials or permission groups. Creating an
+              account is one way this can show up on a Windows system.
+            </p>
+          </div>
+        </article>
+
+        <article class="evidence-card">
+          <a class="image-link" href="images/win11ipconfig.png" target="_blank" rel="noopener">
+            <img src="images/win11ipconfig.png" alt="Windows 11 Command Prompt running ipconfig and showing the host-only adapter at 192.168.56.102" loading="lazy">
+            <span class="zoom-hint">Open full image ↗</span>
+          </a>
+          <div class="card-copy">
+            <span class="step">04 / VERIFY AND CLASSIFY</span>
+            <h3>Confirm the source</h3>
+            <p>
+              Running <code>ipconfig</code> on the Windows machine showed
+              <code>192.168.56.102</code> on the host-only adapter, matching the agent in
+              the alert. Because I created the account myself, I classified the alert as
+              a <strong>true positive, benign</strong>: Wazuh detected a real change,
+              and it was authorized.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="takeaways">
+      <p class="section-kicker">WHAT I PRACTICED</p>
+      <h2>Key takeaways</h2>
+      <ul>
+        <li>Building and connecting a Wazuh server and a Windows agent in VirtualBox.</li>
+        <li>Filtering Threat Hunting events by agent and finding a specific alert.</li>
+        <li>Reading rule ID, level, and MITRE ATT&amp;CK fields in alert details.</li>
+        <li>Verifying an alert's source and classifying it as a benign true positive.</li>
+      </ul>
+      <p class="disclaimer">
+        Note: This is a training-lab exercise using activity I generated myself on my own
+        setup. It is presented as practical learning evidence, not as production
+        incident-response experience.
+      </p>
+    </section>
+
+    <footer class="page-footer">
+      <span>© 2026 Emmil Franz</span>
+      <a href="index.html#projects">← Return to projects</a>
+    </footer>
+  </main>
+</body>
+</html>
